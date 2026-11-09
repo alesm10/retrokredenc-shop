@@ -143,6 +143,26 @@ Sloupec v databázi se dál jmenuje `year`, na webu i v administraci je to
 **„Období"** (nepovinné). Hodnoty jako „neuvedeno", „nevím", „?" web bere jako
 prázdné a nic nezobrazí — `src/lib/obdobi.ts`. Data se kvůli tomu neměnila.
 
+## Search Console: mail o chybě může hlásit nález starý měsíc (9. 11. 2026)
+
+Mail „Nové důvody brání indexování stránek" z 9. 11. hlásil **„Duplicitní
+stránka bez kanonické verze vybrané uživatelem"**. Ukázalo se, že jde o **jednu
+adresu** — `www.retrokredenc.cz/produkty/16`, naposledy procházenou **8. 10.**,
+tedy ještě před nasazením přesměrování www (27. 10.). **Nebylo co opravovat.**
+
+🔑 **Než se podle mailu začne něco měnit, otevři v Search Console rozpad daného
+důvodu a podívej se na sloupec „naposledy procházeno".** Když je starší než
+poslední oprava, hlásí se minulost.
+
+⛔ **Přímá adresa kontroly URL nefunguje** — `…/search-console/inspect?resource_id=…&id=…`
+vrací 404. Jde to jen horním vyhledávacím řádkem v Search Console: vložit
+adresu → Enter → *Požádat o indexování* → potvrzení „Požádáno o indexování".
+
+✅ **Ruční žádost o indexaci prokazatelně zabírá.** Pět adres s hrnky poslaných
+27. 10. bylo do 5. 11. zaindexovaných, předtím ležely měsíc. **U nového zboží
+se proto nečeká, až si ho Google všimne sám.** 9. 11. stejně posláno dalších
+10 adres (`/produkty`, `/o-nas`, produkty 1, 5, 6, 11, 12, 14, 17, 19).
+
 ## Datum v mapě webu musí říkat pravdu (opraveno 27. 10. 2026)
 
 ⛔ **Do 27. 10. mapa webu lhala a Google to stálo pozornost.** Titulní strana,
