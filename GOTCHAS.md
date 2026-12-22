@@ -64,6 +64,20 @@ původního vedle s příponou `.zaloha-2026-09-18`):
 
 Úprava nginx potřebuje `sudo` — heslo je v RoboFormu, ne tady.
 
+### Ochranné hlavičky — doplněno 22. 12. 2026
+
+V bloku `server_name retrokredenc.cz` (záloha před změnou v
+`/root/zaloha-nginx-2026-12-22/`): `Strict-Transport-Security` (rok),
+`X-Content-Type-Options nosniff`, `X-Frame-Options SAMEORIGIN`,
+`Referrer-Policy strict-origin-when-cross-origin` a `proxy_hide_header
+X-Powered-By`. Do té doby web neposílal žádnou a prozrazoval Next.js.
+Ověřeno zvenku týž večer: hlavičky chodí, titulka, kontakt, administrace,
+fotky (`/api/files/…`), styly i skripty 200.
+
+⚠ `X-Frame-Options SAMEORIGIN` = web nejde vložit do cizí stránky (ochrana
+přihlášení do administrace). Kdyby se někdy chtěl vkládat jinam, tady.
+⚠ HSTS bez `includeSubDomains` záměrně — na `n8n.retrokredenc.cz` se nesahalo.
+
 ## Ochrana proti hádání hesla — jak se chová
 
 - 5 špatných pokusů z jedné adresy → **15 minut zamčeno**, i správné heslo
