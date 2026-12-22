@@ -78,6 +78,13 @@ fotky (`/api/files/…`), styly i skripty 200.
 přihlášení do administrace). Kdyby se někdy chtěl vkládat jinam, tady.
 ⚠ HSTS bez `includeSubDomains` záměrně — na `n8n.retrokredenc.cz` se nesahalo.
 
+**Týž večer i knihovny** (commit `7187331`): `npm audit fix` → next 16.4.3 → 16.5.3,
+semver, sharp; audit 0. Nasazeno postupem výš (zkušební kopie na 3001 → živý web),
+ověřeno zvenku: stránky, produkt, fotky, `/api/admin` bez hesla 401, hlavičky.
+⚠ **`npm audit fix --omit=dev` na Macu vyhodí z `node_modules` vývojové balíčky**
+(Tailwind) a build pak hlásí `Cannot find module 'tailwindcss'` — spravit
+`npm ci` a smazat `.next`. Zámek tím poškozený není.
+
 ## Ochrana proti hádání hesla — jak se chová
 
 - 5 špatných pokusů z jedné adresy → **15 minut zamčeno**, i správné heslo
